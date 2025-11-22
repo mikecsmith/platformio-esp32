@@ -1,0 +1,29 @@
+CompileFlags:
+  Remove:
+    - -mdisable-hardware-atomics
+    - -mfix-esp32-psram-cache-issue
+    - -mfix-esp32-psram-cache-strategy=memw
+    - -fno-tree-switch-conversion
+    - -mlongcalls
+    - -fstrict-volatile-bitfields
+    - -xtensa-esp32s3-elf
+
+  Add:
+    # Spoof target to riscv32
+    - --target=riscv32-unknown-unknown
+
+    # --- MANUALLY INJECTED SYSTEM HEADERS ---
+    - -isystem/Users/mike/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0
+    - -isystem/Users/mike/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32s3
+    - -isystem/Users/mike/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf
+    - -isystem/Users/mike/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/backward
+    - -isystem/Users/mike/.platformio/packages/toolchain-xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include-fixed
+    - -isystem/Users/mike/.platformio/packages/toolchain-xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include
+    - -isystem/Users/mike/.platformio/packages/toolchain-xtensa-esp-elf/xtensa-esp-elf/include
+
+    # --- ARCHITECTURE DEFINES ---
+    - -D__XTENSA__
+    - -D__ESP32S3__
+    - -DESP_PLATFORM
+    - -Wno-unknown-attributes
+    - -D__float128=double

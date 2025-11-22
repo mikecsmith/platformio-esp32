@@ -1,0 +1,30 @@
+# Merge of Static Analysis + Embedded Friendliness
+Checks: >
+  # 1. Enable useful groups
+  clang-diagnostic-*,
+  clang-analyzer-*,
+  bugprone-*,
+  performance-*,
+  readability-*,
+  modernize-*,
+
+  # 2. Disable things that are annoying in Arduino/Embedded
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  -readability-magic-numbers,          # Allow digitalWrite(21, HIGH)
+  -readability-identifier-length,      # Allow short variables like 'i', 'x', 'y'
+  -bugprone-reserved-identifier,       # Allow underscores in names
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-avoid-non-const-global-variables, # Allow global variables (standard in Arduino)
+  -cppcoreguidelines-init-variables,
+  -cppcoreguidelines-pro-type-cstyle-cast, # Allow (uint8_t*) casting
+  -cppcoreguidelines-avoid-magic-numbers,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+
+# 3. CRITICAL: Only lint files in YOUR src directory.
+#    Do not lint the ESP32 framework headers.
+HeaderFilterRegex: "src/.*"
+
+# 4. Standard settings
+WarningsAsErrors: ""
+FormatStyle: none
